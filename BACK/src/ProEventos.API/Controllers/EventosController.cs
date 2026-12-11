@@ -1,64 +1,30 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
-using ProEventos.API.Data;
 using ProEventos.API.Models;
+using ProEventos.API.Services;
 
-namespace ProEventos.API.Controllers
+namespace ProEventos.API.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public sealed class EventosController(IEventoService service) : ControllerBase
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class EventosController : ControllerBase
+    [HttpGet]
+    [ProducesResponseType<IReadOnlyList<Evento>>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<IReadOnlyList<Evento>>> Get(CancellationToken cancellationToken)
     {
-       
-            private readonly DataContext _context;
+        var eventos = await service.GetAllAsync(cancellationToken);
 
-            public EventosController(DataContext context)
-            {
+        return Ok(eventos);
+    }
 
-            _context = context;
+    [HttpGet("{id:int}")]
+    [ProducesResponseType<Evento>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<Evento>> GetById(int id, CancellationToken cancellationToken)
+    {
+        var evento = await service.GetByIdAsync(id, cancellationToken);
 
-            }
-        
-        [HttpGet]
-        public IEnumerable<Evento> Get()
-        {
-            return _context.Eventos; 
-            
-            
-        }
-
-        [HttpGet("{id}")]
-        public Evento GetById( int id)
-        {
-            return _context.Eventos.FirstOrDefault(evento => evento.EventoId ==id); 
-            
-            
-        }
-        [HttpPost("{id}")]
-        public string Post()
-        {
-            return "Exemplo de Post";
-        }
-
-        [HttpPut("{id}")]
-        public string Put(int id)
-        {
-            return $"Exemplo de put com id = {id}";
-        }
-        [HttpDelete("{id}")]
-        
-
-        [HttpPost]
-        public string Postl()
-        {
-            return "Exemplo de Post";
-        }
-
-        
+        return evento is null ? NotFound() : Ok(evento);
     }
 }
 

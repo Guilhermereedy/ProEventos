@@ -1,0 +1,26 @@
+/* You can add global styles to this file, and also import other style files */
+@use './app/app' as *;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: light;
+  font-family: 'DM Sans', sans-serif;
+  color: #242824;
+  background: #f7f8f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #242824;
+  --muted: #777d75;
+  --paper: #f7f8f5;
+  --line: #e2e6df;
+  --green: #c9ef64;
+  --display: 'Space Grotesk', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible { outline: 2px solid #6d8d27; outline-offset: 3px; }
+::selection { color: var(--ink); background: var(--green); }

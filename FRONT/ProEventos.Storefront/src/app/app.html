@@ -1,0 +1,110 @@
+<div class="page-shell">
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="ProEventos, início">
+      <span class="wordmark-icon" aria-hidden="true">P</span>
+      <span>pro<span>eventos</span></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#agenda">Agenda</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+    <a class="header-cta" href="#agenda">PRÓXIMOS ENCONTROS <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> IDEIAS QUE COLOCAM PESSOAS EM MOVIMENTO</p>
+        <h1 id="hero-title">Encontros para<br><span>ir além.</span></h1>
+        <p class="hero-description">
+          Tecnologia, produto e comunidade em conversas que continuam depois do evento.
+          Encontre o próximo encontro no Triângulo Mineiro.
+        </p>
+        <a class="primary-link" href="#agenda">EXPLORAR A AGENDA <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-grid"></div>
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="visual-sphere"></div>
+        <span class="visual-tag">PRO / 2027</span>
+        <span class="visual-caption">MEET · SHARE · BUILD</span>
+      </div>
+      <div class="hero-meta"><span>01 — CONHECIMENTO</span><span>02 — CONEXÕES</span><span>03 — POSSIBILIDADES</span></div>
+    </section>
+
+    <section class="agenda" id="agenda" aria-labelledby="agenda-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">AGENDA / 2027</p>
+          <h2 id="agenda-title">O próximo capítulo<br>é <span>ao vivo.</span></h2>
+        </div>
+        <p class="section-note">Encontros pensados para compartilhar experiências, aproximar comunidades e abrir novas conversas.</p>
+      </div>
+
+      <div class="filter-row" aria-label="Filtrar encontros por categoria">
+        <div class="filters">
+          @for (categoria of categorias; track categoria.id) {
+            <button type="button" [class.active]="selectedCategory() === categoria.id"
+              [attr.aria-pressed]="selectedCategory() === categoria.id"
+              (click)="selectedCategory.set(categoria.id)">
+              {{ categoria.label }}
+            </button>
+          }
+        </div>
+        <span class="event-count">{{ eventosFiltrados().length.toString().padStart(2, '0') }} ENCONTROS</span>
+      </div>
+
+      @if (isLoading()) {
+        <div class="state-message" role="status"><span class="loading-mark"></span><p>Carregando agenda...</p></div>
+      } @else if (loadError()) {
+        <div class="state-message error-message" role="alert">
+          <p>{{ loadError() }}</p>
+          <button type="button" (click)="carregarEventos()">TENTAR NOVAMENTE</button>
+        </div>
+      } @else if (eventosFiltrados().length === 0) {
+        <div class="state-message"><p>Nenhum encontro nesta categoria por enquanto.</p></div>
+      } @else {
+        <div class="event-list">
+          @for (evento of eventosFiltrados(); track evento.eventoId; let index = $index) {
+            <article class="event-card" [class.featured]="index === 0">
+              <div class="event-art" [class]="'event-art art-' + evento.categoria.toLocaleLowerCase()">
+                <span class="event-index">PE / {{ evento.eventoId.toString().padStart(2, '0') }}</span>
+                <span class="event-symbol" aria-hidden="true">{{ evento.categoria === 'Tecnologia' ? '⌘' : evento.categoria === 'Produto' ? '◉' : '✳' }}</span>
+                <span class="event-art-caption">{{ evento.categoria }} / MEETUP</span>
+              </div>
+              <div class="event-content">
+                <div class="event-meta">
+                  <span class="event-category">{{ evento.categoria }}</span>
+                  <span class="event-date">{{ evento.dataEvento | date:'d MMM yyyy':'':'pt-BR' }}</span>
+                </div>
+                <h3>{{ evento.tema }}</h3>
+                <p class="event-description">{{ evento.descricao }}</p>
+                <div class="event-details">
+                  <span><span aria-hidden="true">⌖</span> {{ evento.local }}</span>
+                  <span><span aria-hidden="true">◌</span> {{ evento.qtdPessoas }} lugares</span>
+                </div>
+                <span class="event-footer">DETALHES DO ENCONTRO <span aria-hidden="true">↗</span></span>
+              </div>
+            </article>
+          }
+        </div>
+      }
+      <p class="demo-note">Agenda demonstrativa para apresentação do projeto. Datas e encontros são ilustrativos.</p>
+    </section>
+
+    <section class="about" id="sobre">
+      <p class="eyebrow">PROEVENTOS / SOBRE</p>
+      <p class="about-statement">Mais do que uma agenda.<br><span>Um lugar para a comunidade se encontrar.</span></p>
+      <span class="about-mark" aria-hidden="true">PE↗</span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark" href="/" aria-label="ProEventos, início">
+      <span class="wordmark-icon" aria-hidden="true">P</span><span>pro<span>eventos</span></span>
+    </a>
+    <span>DEMONSTRAÇÃO DE PORTFÓLIO · SEM INSCRIÇÕES OU PAGAMENTOS</span>
+    <a href="https://github.com/Guilhermereedy/ProEventos" target="_blank" rel="noopener noreferrer">CÓDIGO-FONTE ↗</a>
+  </footer>
+</div>
